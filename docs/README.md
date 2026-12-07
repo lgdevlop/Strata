@@ -35,7 +35,7 @@ Use the guide for your GPU and operating system. Model and feature support can d
 - [Docker](DOCKER.md)
 - [Contribution rules](../.github/CONTRIBUTING.md)
 - [Community benchmarks](COMMUNITY_BENCHMARKS.md) and the [standard benchmark protocol](BENCHMARK_PROTOCOL.md)
-- [How the engine works](HOW_IT_WORKS.md), [technical reference](DETAILS.md) and [Terminal reference](TERMINAL.md)
+- [How the engine works](HOW_IT_WORKS.md), [MoE expert residency and profiling](EXPERT_RESIDENCY.md), [technical reference](DETAILS.md) and [Terminal reference](TERMINAL.md)
 - [KVA: approximate prompt processing for the late layers (experimental, opt-in)](KVA.md)
 - [Sparse MTP draft vocabulary in `strata-q4-lite` (`--draft-vocab`, opt-in)](Q4LITE_DRAFT_VOCAB.md)
 - [Elastic MTP drafter KV cache in `strata-q4-lite`](Q4LITE_ELASTIC_MTP.md)
