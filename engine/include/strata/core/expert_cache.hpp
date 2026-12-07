@@ -69,6 +69,26 @@ std::vector<std::pair<int32_t, int32_t>> rank_learned_profile(int64_t n_layers, 
                                                               const std::vector<std::pair<int32_t, int32_t>>& prior,
                                                               const std::vector<uint64_t>& layer_bytes = {});
 
+/// Returns true iff `ranked` is a degenerate sequential identity table `(0,0), (0,1), ..., (n_layers-1, n_expert-1)`.
+bool profile_is_dummy_identity(int64_t n_layers, int64_t n_expert,
+                               const std::vector<std::pair<int32_t, int32_t>>& ranked);
+
+/// Atomically writes a live JSON VRAM-vs-RAM expert residency snapshot (bitset + per-layer counts + quantized heat)
+/// so the serve Web UI displays exact live VRAM/RAM residency without blocking active decode requests.
+bool write_residency_snapshot(const std::string& path,
+                              int64_t n_layers, int64_t n_expert,
+                              const std::vector<int32_t>& host_res,
+                              const std::vector<uint64_t>& layer_bytes,
+                              const std::vector<double>& heat,
+                              int64_t total_slots,
+                              int64_t kv_cells,
+                              bool kv_grow_on,
+                              bool adapt_active,
+                              bool is_dummy_profile,
+                              const std::string& profile_path,
+                              const char* reason,
+                              std::string& err);
+
 /// #477: writes `ranked` in tools/make_profile.py's format, byte for byte: `STRP`, `1, n_layers, n_expert,
 /// n_ranked, n_ranked` (uint32), the pairs (uint16 layer, uint16 expert), then the n_layers x n_expert int32 table
 /// of each pair's rank (-1: not ranked).  Atomically: a `<path>.tmp` beside it, renamed over `path` once complete,
