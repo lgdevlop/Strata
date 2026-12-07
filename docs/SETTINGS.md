@@ -679,6 +679,7 @@ version made it the default.
 | `STRATA_Q4_NOFUSE` | on / off | NVIDIA and AMD | v0.2.26 | - |
 | `STRATA_Q4_NO_BF16_ROUTER` | on / off | NVIDIA and AMD | - | - |
 | `STRATA_Q4_NO_CHUNK` | on / off | NVIDIA and AMD | v0.2.26 | - |
+| `STRATA_Q4_NO_ELASTIC_MTP` | on / off | NVIDIA and AMD | - | [Q4LITE_ELASTIC_MTP.md](Q4LITE_ELASTIC_MTP.md) |
 | `STRATA_Q4_NO_PACK` | on / off | NVIDIA and AMD, Intel Arc | v0.2.26 | - |
 | `STRATA_Q4_ONE_STREAM` | on / off | NVIDIA and AMD | v0.2.26 | - |
 | `STRATA_Q4_OPT` | on / off | NVIDIA and AMD | v0.2.26 | - |
